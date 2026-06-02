@@ -1,20 +1,21 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
 
-import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
+import { ListaProductosComponent } from './lista-productos/lista-productos';
+import { DescuentoPipe } from './pipes/descuento-pipe';
 
 @NgModule({
   declarations: [
-    App
+    App,
+    ListaProductosComponent,
+    DescuentoPipe
   ],
   imports: [
-    BrowserModule,
-    AppRoutingModule
+    BrowserModule, FormsModule
   ],
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-  ],
+  providers: [],
   bootstrap: [App]
 })
 export class AppModule { }

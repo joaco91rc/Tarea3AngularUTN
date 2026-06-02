@@ -1,0 +1,174 @@
+<div class="productos-container">
+
+  <div class="header">
+
+    <h2 class="titulo-tech">
+      LISTA DE PRODUCTOS
+    </h2>
+
+    <button class="btn-agregar" (click)="abrirPopup()">
+      + AGREGAR PRODUCTO
+    </button>
+
+  </div>
+
+  <div class="empty-state" *ngIf="productos.length === 0">
+    <p>No hay productos cargados.</p>
+  </div>
+
+  <div class="productos-grid" *ngIf="productos.length > 0">
+
+    <div class="producto-card" *ngFor="let producto of productos">
+
+      <div class="img-container">
+        <img
+          [src]="producto.imagen"
+          [alt]="producto.nombre"
+          class="producto-img">
+      </div>
+
+      <div class="card-content">
+
+        <div class="card-header">
+
+          <h3>
+            {{ producto.nombre }}
+          </h3>
+
+          <span class="badge">
+            20% OFF
+          </span>
+
+        </div>
+
+        <p class="fecha">
+          Alta:
+          {{ producto.fechaAlta | date:'dd/MM/yyyy' }}
+        </p>
+
+        <p class="precio">
+          {{ producto.precio | currency:'ARS':'symbol':'1.2-2' }}
+        </p>
+
+        <p class="precio-descuento">
+          {{ producto.precio | descuento:20 | currency:'ARS':'symbol':'1.2-2' }}
+        </p>
+
+       <button
+  class="btn-eliminar"
+  (click)="eliminarProducto(producto.id)">
+
+  🗑
+
+</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal-fondo" *ngIf="mostrarPopup">
+
+  <div class="modal-card">
+
+    <h3 class="modal-title">
+      NUEVO PRODUCTO
+    </h3>
+
+    <div class="input-group">
+
+      <label>Nombre</label>
+
+      <input
+        type="text"
+        [(ngModel)]="nuevoProducto.nombre"
+        placeholder="Ingrese el nombre">
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Precio</label>
+
+      <input
+        type="number"
+        [(ngModel)]="nuevoProducto.precio"
+        placeholder="Ingrese el precio">
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Fecha de alta</label>
+
+      <input
+        type="date"
+        [(ngModel)]="nuevoProducto.fechaAlta">
+
+    </div>
+    <div class="input-group">
+
+  <label>Imagen</label>
+
+  <div class="custom-file-upload">
+
+    <label for="fileUpload" class="custom-file-label">
+      📁 SELECCIONAR IMAGEN
+    </label>
+
+    <input
+      id="fileUpload"
+      type="file"
+      accept="image/*"
+      (change)="onImageSelected($event)">
+
+    <span class="file-name">
+
+      {{
+        nuevoProducto.imagen
+          ? 'Imagen cargada'
+          : 'Ningún archivo seleccionado'
+      }}
+
+    </span>
+
+  </div>
+
+</div>
+
+<div class="preview-container" *ngIf="nuevoProducto.imagen">
+
+  <img
+    [src]="nuevoProducto.imagen"
+    class="preview-img">
+
+</div>
+
+    <div class="modal-actions">
+
+      <button
+        class="btn-cancelar"
+        (click)="cerrarPopup()">
+
+        CANCELAR
+
+      </button>
+
+      <button
+        class="btn-guardar"
+        (click)="guardarProducto()">
+
+        GUARDAR
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

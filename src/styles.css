@@ -1,1 +1,64 @@
-/* You can add global styles to this file, and also import other style files */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(0, 229, 255, 0.12),
+      transparent 25%
+    ),
+
+    radial-gradient(
+      circle at top right,
+      rgba(168, 85, 247, 0.14),
+      transparent 28%
+    ),
+
+    radial-gradient(
+      circle at bottom left,
+      rgba(255, 0, 200, 0.12),
+      transparent 25%
+    ),
+
+    linear-gradient(
+      135deg,
+      #020617 0%,
+      #050816 25%,
+      #0f172a 55%,
+      #020617 100%
+    );
+
+  background-attachment: fixed;
+
+  overflow-x: hidden;
+
+  position: relative;
+}
+
+body::before {
+  content: '';
+
+  position: fixed;
+
+  inset: 0;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.015),
+      rgba(255,255,255,0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+
+  pointer-events: none;
+
+  opacity: 0.25;
+
+  z-index: 0;
+}
